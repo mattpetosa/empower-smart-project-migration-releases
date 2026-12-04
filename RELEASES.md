@@ -2,6 +2,18 @@
 
 Newest first. Downloads are on the [Releases](https://github.com/mattpetosa/empower-smart-project-migration-releases/releases) page.
 
+## v3.10.0.1-0.8.4 (2026-12-04)
+
+### Fixed
+- **Backups no longer wait for a password window on databases that require Confirm Identity.** When Empower's System Policies require users to confirm their identity for project changes, Empower opened a "Current user Password must be re-entered in order for changes to be saved" window for every project and did nothing until someone answered it. The app now confirms your identity with Empower, using the password you signed in with, just before each backup, restore, lock, unlock and deletion of a failed restore copy, so the window no longer appears. Where the policy is off, nothing changes.
+
+### Added
+- **Step-by-step help when Empower asks for your password or a comment.** If Empower still opens its password or comment window during a run, the "Empower is showing a message" notice now says what the window wants and how to answer it: click **Show it**, type the Empower password you signed in with (or choose the app's comment), and click **OK**. The same short instructions appear in the run's log.
+- **Sign-in checks how Empower wants comments on project changes.** When Empower's System Policies ask for a comment on project changes (Unrestricted or Restricted), signing in now checks that the app's comment is one of Empower's Default Strings for Projects. If it isn't, sign-in shows a warning that tells you how to add it in Empower Configuration Manager, so Empower doesn't stop each backup to ask for a comment. The report records the policy.
+
+### Changed
+- **One audit-trail comment for everything the app does.** Backups, restores, locks, unlocks and deleting a failed restore copy are now all recorded in Empower's audit trail with the same comment, "Performed by Empower Smart Project Migration", so a database that restricts comments needs only one Default String. Empower's audit trail already records which change it was.
+
 ## v3.10.0.1-0.8.3 (2026-11-27)
 
 ### Added
