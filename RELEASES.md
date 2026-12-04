@@ -2,6 +2,12 @@
 
 Newest first. Downloads are on the [Releases](https://github.com/mattpetosa/empower-smart-project-migration-releases/releases) page.
 
+## v3.10.0.1-0.8.5 (2026-12-04)
+
+### Fixed
+- **Backups made with the newer Waters migration tool are no longer reported as damaged.** Newer versions of that tool write SHA-1 checksums into their checksum file instead of MD5, under the same file name, so the app compared the wrong kind of checksum and reported every file as changed. The app now reads each checksum as MD5 or SHA-1 by its length and checks the file against the right one. A checksum of any other kind is reported as unrecognised.
+- **Sign-in messages about passwords now read correctly in the log.** A line saying the app confirms your identity "using the password you signed in with" appeared as "using the password *** signed in with", because the log hides the word after "password" in case it is one. The messages and the password-window instructions are reworded so nothing in them is hidden.
+
 ## v3.10.0.1-0.8.4 (2026-12-04)
 
 ### Fixed
